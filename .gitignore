@@ -1,0 +1,24 @@
+# Data
+data/
+
+# Environment
+.env
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# DuckDB
+*.duckdb
+*.wal
+
+# Locals
+.local
+_explore
+
+# dbt local metadata
+dbt/logs/
+dbt/trade/.user.yml
