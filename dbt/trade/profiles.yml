@@ -1,0 +1,12 @@
+trade:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'data/warehouse/trade.duckdb') }}"
+      schema: main
+      threads: 4
+      settings:
+        memory_limit: '16GB'
+        preserve_insertion_order: false
+        temp_directory: '/tmp/duckdb_trade_temp'

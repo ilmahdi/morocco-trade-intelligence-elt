@@ -1,0 +1,51 @@
+name: 'trade'
+version: '1.0.0'
+
+profile: 'trade'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+vars:
+  silver_trade_path: "{{ env_var('SILVER_TRADE_PATH', 'data/silver/trade/**/*.parquet') }}"
+  silver_wto_hs_path: "{{ env_var('SILVER_WTO_HS_PATH', 'data/silver/reference/wto_hs_classification.parquet') }}"
+  trade_incremental_lookback_days: 35
+
+seeds:
+  trade:
+    flow_regime_mapping:
+      +column_types:
+        flow_code: varchar
+        trade_direction: varchar
+        customs_regime: varchar
+        is_temporary_admission: boolean
+        valuation_basis: varchar
+        is_direct_trade: boolean
+        notes: varchar
+
+models:
+  trade:
+    staging:
+      +materialized: view
+      +tags: ['staging']
+    intermediate:
+      +materialized: view
+      +tags: ['intermediate']
+    marts:
+      dimensions:
+        +materialized: table
+        +tags: ['gold', 'dimension']
+      facts:
+        +materialized: table
+        +tags: ['gold', 'fact']
+      analytics:
+        +materialized: table
+        +tags: ['gold', 'analytics']
