@@ -1,0 +1,7 @@
+flow_code,trade_direction,customs_regime,is_temporary_admission,valuation_basis,is_direct_trade,notes
+14,Import,Direct (CAF),false,CAF,true,"Final/direct imports valued CIF (CAF)"
+141,Import,ATPA With Payment,true,CAF,false,"Temporary admission for inward processing with payment"
+142,Import,ATPA Without Payment,true,CAF,false,"Temporary admission for inward processing without payment"
+24,Export,Direct (FAB),false,FAB,true,"Final/direct exports valued FOB (FAB)"
+241,Export,Re-export ATPA With Payment,true,FAB,false,"Re-exports following inward processing with payment"
+242,Export,Re-export ATPA Without Payment,true,FAB,false,"Re-exports following inward processing without payment"
