@@ -1,0 +1,89 @@
+version: 2
+
+models:
+  - name: stg_trade
+    description: >
+      Standardized staging view that applies consistent names, types, and text
+      normalization while preserving source-level row grain.
+    columns:
+      - name: trade_date
+        description: "Date associated with the source record."
+        data_tests:
+          - not_null
+      - name: hs_chapter_code
+        description: "Identifier for the product classification chapter."
+      - name: hs_chapter_label
+        description: "Description associated with the product classification chapter."
+      - name: hs_product_code
+        description: "Identifier for a classified product."
+      - name: hs_product_label
+        description: "Description associated with a classified product."
+      - name: usage_group_code
+        description: "Identifier for an economic usage grouping."
+      - name: usage_group_label
+        description: "Description associated with an economic usage grouping."
+      - name: remarkable_product_code
+        description: "Identifier for a designated product grouping."
+      - name: remarkable_product_label
+        description: "Description associated with a designated product grouping."
+      - name: ctci_section_code
+        description: "Identifier for a classification section."
+      - name: ctci_section_label
+        description: "Description associated with a classification section."
+      - name: ctci_division_code
+        description: "Identifier for a classification division."
+      - name: ctci_division_label
+        description: "Description associated with a classification division."
+      - name: ctci_group_code
+        description: "Identifier for a classification group."
+      - name: ctci_group_label
+        description: "Description associated with a classification group."
+      - name: continent
+        description: "Geographic grouping associated with the partner."
+      - name: country_code
+        description: "Identifier for the partner country or area."
+      - name: country_name
+        description: "Display name associated with the partner identifier."
+      - name: flow_code
+        description: "Identifier for a movement or processing category."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['14', '141', '142', '24', '241', '242']
+      - name: flow_label
+        description: "Description associated with the movement or processing category."
+        data_tests:
+          - not_null
+      - name: weight_kg
+        description: "Weight measure expressed in kilograms."
+      - name: trade_value_mad
+        description: "Monetary value measure supplied by the source."
+      - name: supplementary_unit
+        description: "Quantity recorded in an additional unit of measure."
+
+  - name: stg_wto_hs
+    description: >
+      Standardized staging view for an external product-classification reference.
+      Normalizes identifiers and text fields while retaining classification metadata.
+    columns:
+      - name: hs_code
+        data_tests: [unique, not_null]
+      - name: hs_level
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [2, 4, 5, 6]
+      - name: wto_sector
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Ag', 'NonAg', 'Ag-ex']
+      - name: hs_2022_status
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['U', 'R', 'N', '-']

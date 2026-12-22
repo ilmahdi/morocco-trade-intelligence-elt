@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: int_trade_enriched
+    description: >
+      Enrichment view that adds deterministic dimension keys and record-quality
+      indicators while preserving the staged source grain.
+    columns:
+      - name: date_key
+        data_tests: [not_null]
+      - name: country_key
+        data_tests: [not_null]
+      - name: flow_key
+        data_tests: [not_null]
+      - name: product_key
+        data_tests: [not_null]
+      - name: trade_date
+        data_tests: [not_null]
+      - name: flow_code
+        data_tests: [not_null]
+
+  - name: int_country
+    description: >
+      Partner dimension preparation that tracks attribute versions and identifies
+      the current representation for consistent reporting.
+    columns:
+      - name: country_key
+        data_tests: [unique, not_null]
+      - name: country_code
+        data_tests: [not_null]
+
+  - name: int_flow
+    description: >
+      Movement-category preparation that enriches source identifiers with governed
+      direction, regime, valuation, and processing attributes.
+    columns:
+      - name: flow_key
+        data_tests: [unique, not_null]
+      - name: flow_code
+        data_tests: [unique, not_null]
+      - name: trade_direction
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Import', 'Export']
+
+  - name: int_product
+    description: >
+      Product dimension preparation that preserves attribute versions and provides
+      canonical current attributes for consistent reporting.
+    columns:
+      - name: product_key
+        data_tests: [unique, not_null]
+      - name: hs_product_code
+        data_tests: [not_null]
+
+  - name: int_usage_group
+    description: "Prepared set of economic usage group identifiers, labels, and observed ranges."
+    columns:
+      - name: usage_group_code
+        data_tests: [unique, not_null]
+
+  - name: int_remarkable_product
+    description: "Prepared and versioned set of designated product-group identifiers and labels."
+    columns:
+      - name: remarkable_product_code
+        data_tests: [not_null]
+
+  - name: int_ctci
+    description: "Prepared, versioned classification hierarchy for section, division, and group attributes."
+    columns:
+      - name: ctci_key
+        data_tests: [unique, not_null]
+
+  - name: int_wto_hs
+    description: >
+      Filtered classification reference used to enrich product dimension records
+      with hierarchical labels and associated attributes.
+    columns:
+      - name: hs_code
+        data_tests: [unique, not_null]
+      - name: hs_level
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [4, 6]
