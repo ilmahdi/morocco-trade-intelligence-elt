@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: dim_date
+    description: >
+      Calendar dimension that provides date attributes and reporting-period context
+      for time-based analysis.
+    columns:
+      - name: date_key
+        description: "Integer surrogate key for a calendar date."
+        data_tests: [unique, not_null]
+      - name: trade_date
+        description: "Calendar date."
+        data_tests: [unique, not_null]
+      - name: year
+        data_tests: [not_null]
+      - name: month_number
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+  - name: dim_country
+    description: >
+      Versioned partner dimension that preserves historical attribute variations
+      while exposing a canonical current representation for consistent reporting.
+    columns:
+      - name: country_key
+        description: "Deterministic surrogate key for a partner dimension record."
+        data_tests: [unique, not_null]
+      - name: country_code
+        data_tests: [not_null]
+      - name: country_name
+        data_tests: [not_null]
+      - name: continent
+        description: "Geographic grouping as represented by the source version."
+        data_tests: [not_null]
+      - name: current_continent
+        description: "Canonical geographic grouping used for consistent reporting."
+        data_tests: [not_null]
+
+  - name: dim_flow
+    description: >
+      Movement-category dimension that maps source identifiers to governed
+      direction, processing, and valuation attributes.
+    columns:
+      - name: flow_key
+        description: "Deterministic BIGINT surrogate primary key."
+        data_tests: [unique, not_null]
+      - name: flow_code
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['14', '141', '142', '24', '241', '242']
+      - name: trade_direction
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Import', 'Export']
+      - name: customs_regime
+        data_tests: [not_null]
+
+  - name: dim_product
+    description: >
+      Denormalized, versioned product dimension that combines classification
+      hierarchies and grouping attributes while preserving historical versions
+      and exposing canonical current attributes for consistent reporting.
+    columns:
+      - name: product_key
+        description: "Deterministic surrogate key for a product dimension record."
+        data_tests: [unique, not_null]
+      - name: hs_product_code
+        data_tests: [not_null]
+      - name: hs_chapter_code
+        data_tests: [not_null]
+      - name: hs_heading_code
+        description: "Identifier for the product's heading-level classification."
+        data_tests: [not_null]
+      - name: hs_heading_label
+        description: "Description associated with the heading-level classification."
+        data_tests: [not_null]
+      - name: hs_subheading_code
+        description: "Identifier for the product's subheading-level classification."
+        data_tests: [not_null]
+      - name: hs_subheading_label
+        description: "Description associated with the subheading-level classification."
+        data_tests: [not_null]
+      - name: wto_sector
+        description: "Sector classification associated with the product."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Ag', 'NonAg', 'Ag-ex', 'Unknown']
+      - name: usage_group_code
+        data_tests: [not_null]
+      - name: remarkable_product_code
+        data_tests: [not_null]
+      - name: ctci_section_code
+        data_tests: [not_null]
+      - name: ctci_division_code
+        data_tests: [not_null]
+      - name: ctci_group_code
+        data_tests: [not_null]

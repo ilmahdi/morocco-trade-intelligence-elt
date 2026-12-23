@@ -1,0 +1,47 @@
+version: 2
+
+models:
+  - name: fact_trade
+    description: >
+      Core analytical fact table containing measures at the declared business grain.
+      Unresolved dimension references and record-quality conditions are retained
+      and flagged for downstream monitoring.
+    columns:
+      - name: date_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_date')
+                field: date_key
+      - name: country_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_country')
+                field: country_key
+      - name: flow_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_flow')
+                field: flow_key
+      - name: product_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: trade_date
+        data_tests: [not_null]
+      - name: flow_code
+        data_tests: [not_null]
+      - name: weight_kg
+        description: "Weight measure expressed in kilograms."
+      - name: trade_value_mad
+        description: "Monetary value measure supplied by the source."
+      - name: supplementary_unit
+        description: "Quantity recorded in an additional unit of measure."
