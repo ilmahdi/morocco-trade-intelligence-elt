@@ -1,0 +1,59 @@
+version: 2
+
+models:
+  - name: mart_trade_overview
+    description: "Executive summary of aggregate measures and reporting-period indicators."
+  - name: mart_trade_monthly
+    description: "Period-level metrics, cumulative measures, growth indicators, and category breakdowns."
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+  - name: mart_trade_yearly
+    description: "Annual aggregate metrics, category shares, entity counts, and period-over-period comparisons."
+    columns:
+      - name: year
+        data_tests: [unique, not_null]
+  - name: mart_trade_by_country
+    description: "Partner-level annual metrics, category shares, rankings, and period-over-period comparisons."
+  - name: mart_trade_by_product
+    description: "Product-level annual metrics enriched with classification attributes, measures, shares, rankings, and period-over-period comparisons."
+  - name: mart_trade_by_continent
+    description: "Geographic-group annual metrics, category breakdowns, and period-over-period comparisons."
+  - name: mart_trade_balance
+    description: "Period-level balance, coverage, cumulative, and rolling metrics across category groupings."
+    columns:
+      - name: date_key
+        data_tests: [unique, not_null]
+  - name: mart_trade_concentration
+    description: "Annual concentration metrics and leading-entity indicators across configured analytical dimensions."
+    columns:
+      - name: hhi
+        data_tests: [not_null]
+      - name: trade_direction
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Import', 'Export']
+  - name: mart_trade_by_usage_group
+    description: "Annual metrics grouped by economic usage classification, including shares and period comparisons."
+  - name: mart_trade_by_remarkable_product
+    description: "Annual metrics grouped by designated product classifications, including shares and rankings."
+  - name: mart_trade_corridors
+    description: "Annual partner-to-classification aggregates prepared for flow visualizations and analytical drill-through."
+  - name: mart_trade_regime_breakdown
+    description: "Annual metrics grouped by configured movement and processing categories."
+  - name: mart_trade_seasonality
+    description: "Monthly seasonal indices by direction, calculated from eligible complete reporting periods."
+    columns:
+      - name: month_number
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+  - name: mart_data_quality_summary
+    description: "Period-level quality and observability metrics for measures, dimension keys, and attribute versions."
+    columns:
+      - name: year
+        data_tests: [unique, not_null]
